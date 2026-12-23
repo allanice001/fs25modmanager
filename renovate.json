@@ -4,6 +4,7 @@
     "config:recommended",
     ":dependencyDashboard",
     "group:allNonMajor",
+    "helpers:pinGitHubActionDigests",
     "schedule:weekly"
   ],
   "prConcurrentLimit": 3,
