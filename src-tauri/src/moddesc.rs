@@ -26,7 +26,8 @@ pub fn parse(zip_path: &Path) -> Result<ModDesc, String> {
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
         // modDesc.xml lives at the archive root; match case-insensitively.
-        if entry.name().eq_ignore_ascii_case("modDesc.xml") {
+        // An undecodable name on some other entry must not fail the whole mod.
+        if matches!(entry.name(), Ok(n) if n.eq_ignore_ascii_case("modDesc.xml")) {
             entry.read_to_end(&mut bytes).map_err(|e| e.to_string())?;
             found = true;
             break;
